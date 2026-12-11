@@ -1,0 +1,13 @@
+Guarda aqui tus capturas de pantalla con estos nombres exactos para que se muestren automaticamente en INFORME_EVIDENCIAS.md:
+
+01_verificar_docker.png
+02_carga_script_errores.png
+03_pestana_consola_auditoria.png
+04_pestana_sql_corregido.png
+05_pestana_mongodb.png
+06_pestana_cassandra.png
+07_pestana_neo4j.png
+08_verificacion_postgres.png
+09_verificacion_mongodb.png
+10_verificacion_cassandra.png
+11_grafo_neo4j_browser.png

@@ -1,0 +1,7 @@
+sqlglot
+google-genai
+psycopg2-binary
+mysql-connector-python
+pymongo
+neo4j
+python-dotenv

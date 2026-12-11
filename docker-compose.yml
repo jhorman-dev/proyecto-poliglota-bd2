@@ -1,0 +1,71 @@
+services:
+  postgres_validador:
+    image: postgres:16-alpine
+    container_name: pg_validador
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: secret
+      POSTGRES_DB: sandbox
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d sandbox"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  mysql_validador:
+    image: mysql:8.0
+    container_name: mysql_validador
+    environment:
+      MYSQL_ROOT_PASSWORD: secret
+      MYSQL_DATABASE: sandbox
+    ports:
+      - "3307:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-psecret"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  mongo_destino:
+    image: mongo:7
+    container_name: mongo_destino
+    ports:
+      - "27017:27017"
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  cassandra_destino:
+    image: cassandra:4.1
+    container_name: cassandra_destino
+    environment:
+      MAX_HEAP_SIZE: 512M
+      HEAP_NEWSIZE: 128M
+    ports:
+      - "9042:9042"
+    healthcheck:
+      test: ["CMD-SHELL", "cqlsh -e 'describe keyspaces'"]
+      interval: 15s
+      timeout: 10s
+      retries: 15
+      start_period: 45s
+
+  neo4j_destino:
+    image: neo4j:5-community
+    container_name: neo4j_destino
+    environment:
+      NEO4J_AUTH: neo4j/secret123
+      NEO4J_PLUGINS: '["apoc"]'
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    healthcheck:
+      test: ["CMD-SHELL", "cypher-shell -u neo4j -p secret123 'RETURN 1'"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 25s
